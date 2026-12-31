@@ -109,6 +109,14 @@ CPMAddPackage(
     DOWNLOAD_ONLY YES
 )
 
+# image resize was moved out of nothings/stb into its own repository
+CPMAddPackage(
+    NAME "stb_image_resize"
+    GITHUB_REPOSITORY "nothings/stb_image_resize"
+    GIT_TAG "master"
+    DOWNLOAD_ONLY YES
+)
+
 # jwt token (header-only, download only to avoid nlohmann json conflict)
 CPMAddPackage(
     NAME "jwt-cpp"
@@ -154,6 +162,16 @@ if(stb_ADDED)
         target_include_directories(ionclaw-shared PRIVATE ${stb_SOURCE_DIR})
         target_compile_definitions(ionclaw-shared PUBLIC IONCLAW_HAS_STB_IMAGE_WRITE)
     endif()
+endif()
+
+if(stb_image_resize_ADDED)
+    target_include_directories(ionclaw-lib PRIVATE ${stb_image_resize_SOURCE_DIR})
+
+    if(IONCLAW_BUILD_SHARED)
+        target_include_directories(ionclaw-shared PRIVATE ${stb_image_resize_SOURCE_DIR})
+    endif()
+else()
+    message(FATAL_ERROR "IonClaw: stb_image_resize dependency could not be fetched")
 endif()
 
 if(hnswlib_ADDED)
