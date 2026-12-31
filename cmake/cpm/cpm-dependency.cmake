@@ -113,7 +113,7 @@ CPMAddPackage(
 CPMAddPackage(
     NAME "stb_image_resize"
     GITHUB_REPOSITORY "nothings/stb_image_resize"
-    GIT_TAG "master"
+    GIT_TAG "main"
     DOWNLOAD_ONLY YES
 )
 
